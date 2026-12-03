@@ -25,6 +25,7 @@ rust_std_extra:
 - armv7-linux-androideabi
 - i686-linux-android
 - i686-pc-windows-msvc
+- thumbv6m-none-eabi
 - thumbv7em-none-eabihf
 - thumbv8m.main-none-eabihf
 - wasm32-unknown-emscripten

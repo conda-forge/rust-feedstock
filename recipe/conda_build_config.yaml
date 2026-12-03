@@ -18,6 +18,7 @@ rust_std_extra:
   - arm-linux-androideabi
   - armv7-linux-androideabi
   - i686-linux-android
+  - thumbv6m-none-eabi
   - thumbv7em-none-eabihf
   - thumbv8m.main-none-eabihf
   - wasm32-unknown-unknown

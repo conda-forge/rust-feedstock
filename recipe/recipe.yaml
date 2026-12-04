@@ -194,6 +194,12 @@ outputs:
       build:
         - if: build_platform == "win-64"
           then: posix
+        - if: osx
+          then:
+            # Provides ${INSTALL_NAME_TOOL} and ${OTOOL} for install-rust.sh.
+            - cctools_${{ target_platform }}
+            # Re-signs binaries after their rpaths are changed.
+            - sigtool
       host:
         - ${{ pin_subpackage("rust-std-" ~ rust_arch, exact=true) }}
         - if: linux

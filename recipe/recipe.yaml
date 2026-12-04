@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "1.100.1"
-  build_number: 0
+  build_number: 1
   toolchain_version: ${{ version }}
   toolchain_upper_bound: ${{ (version | split('.'))[0] }}.${{ (version | split('.'))[1] }}.${{ ((version | split('.'))[2] | int) + 1 }}.0a0
 
@@ -201,6 +201,12 @@ outputs:
       build:
         - if: build_platform == "win-64"
           then: m2-base
+        - if: osx
+          then:
+            # Provides ${INSTALL_NAME_TOOL} and ${OTOOL} for install-rust.sh.
+            - cctools_${{ target_platform }}
+            # Re-signs binaries after their rpaths are changed.
+            - sigtool
       host:
         - ${{ pin_subpackage("rust-std-" ~ rust_arch, exact=true) }}
         - if: linux

@@ -2,10 +2,10 @@ schema_version: 1
 
 context:
   year: "2026"
-  month: "11"
-  day: "13"
+  month: "12"
+  day: "04"
   version: "1.102.0"
-  build_number: 1
+  build_number: 0
   toolchain_version: ${{ version }}.dev${{ year }}${{ month }}${{ day }}
   toolchain_upper_bound: ${{ (version | split('.'))[0] }}.${{ (version | split('.'))[1] }}.${{ ((version | split('.'))[2] | int) + 1 }}.0a0
 
@@ -19,100 +19,100 @@ source:
   - if: rust_arch == "x86_64-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-x86_64-unknown-linux-gnu.tar.gz
-      sha256: ecc59ae5cfa0523014d69c5d7871ef9567dacba3ff12b7bdf576aa958a78b2c2
+      sha256: 04404abd49dda99fc5f026ad79e99fe25aac983cf4562ad4cec2d330cc274601
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "aarch64-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-aarch64-unknown-linux-gnu.tar.gz
-      sha256: d44c6f517ab2810d107c20637fd647c6df65657951bbf06193834e88c2eb5704
+      sha256: f73720ef5a451cbd8f365d08b1cb7b9fa99b5fc2f685675f4e965f7c47030a16
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "riscv64gc-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-riscv64gc-unknown-linux-gnu.tar.gz
-      sha256: 20592adfba6f9e1323aa1b33031797fa879d9db55000dd2c4d29a2a5b6e6ad00
+      sha256: e969d1d9359304b98f31b5c84b9dcc16583e90b68225f1992f6f91b13c5c5a0d
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "powerpc64le-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-powerpc64le-unknown-linux-gnu.tar.gz
-      sha256: 3c27f7898da85072bbbaef7493d3c2ca4d74acbfa280b14e454f7135abd1d816
+      sha256: 8ae48a38b36c7ece8dd54d8ffebf205d6b99463600a3c8a1ef4e80b83425c3f3
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "x86_64-apple-darwin"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-x86_64-apple-darwin.tar.gz
-      sha256: 5005a2d150082e97c859331e3bb5804e4c25bb1fa10b2739d878a8ce4da3b3f5
+      sha256: 92c45559cae10ec81ae3033d5b7cd161f08a2cb1d9f2c7bd97fdae5192cd3dcb
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "aarch64-apple-darwin"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-aarch64-apple-darwin.tar.gz
-      sha256: b3185d7282dee5163122c27f2427d40ed6129a49daf2e4271588d0b89a52bca6
+      sha256: c0ba2604acdebf6f58b0479618bbfa376a10d7312344ccb34474d74fd5719561
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "x86_64-pc-windows-msvc"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-x86_64-pc-windows-msvc.tar.gz
-      sha256: 3e6a7aff93a6aa09a035a00d61f428ebc73d7412a98599cf2a9655d3fab2f1be
+      sha256: b8f3a133d7190af75e9b60b907d44f035ef2a21f87dff70a2b083cd2a3632d37
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - if: rust_arch == "aarch64-pc-windows-msvc"
     then:
       url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-nightly-aarch64-pc-windows-msvc.tar.gz
-      sha256: c887b73068530ea57ddca55747a2f8ed16ca9da103c49d52cf1fb8c3aa755ab5
+      sha256: 3eb997ea135e62ea724a419180c9ae38a0e80bc5d9d4c7a67690261ea89b916a
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.patch
   - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-src-nightly.tar.gz
-    sha256: 0b6a79be70dc2d7f0cd21902688737139576e2294e2577c65c452f306dd3f64d
+    sha256: dd4a5f8f7c9236940685518744e7b429e6911e86df252e96d1e5e740219d2ad5
     target_directory: rust-src
   - if: rust_arch in ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
     then:
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-aarch64-apple-ios.tar.gz
-        sha256: 063ee4a8f24a65c634c4ad7f95ef9b73aa7ec6c3a00910686da065011ee61e97
+        sha256: e147c1818f7d2824d453b306b54163517da42bbbaf43e8c44246c1641b8f259b
         target_directory: rust-std/aarch64-apple-ios
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-x86_64-apple-ios.tar.gz
-        sha256: 33b53fda1e587b51179fc2efb89207dd72868ee4f11cb37edd05822b4045df25
+        sha256: 3dd44306a974fe8608583f3580ef38dff7ca0d9304b23627a860ddd797a26ca3
         target_directory: rust-std/x86_64-apple-ios
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-aarch64-apple-ios-sim.tar.gz
-        sha256: 664565caa7528e133f9cbc4c4077704c8ef608dfa196cc8f81c524ebe6746f34
+        sha256: 8b6ea17a60322a3275720e1596977ed13292ccd868f76051c1ad9fb1cfe691bf
         target_directory: rust-std/aarch64-apple-ios-sim
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-aarch64-linux-android.tar.gz
-        sha256: bdff687194977112bc1cb060d8e557ede9d9857345ab95dedf3eaa89490ca214
+        sha256: 55f4616cb0a2069f5bbf963fad99e9177d16d38326746c983bed9137d305cf59
         target_directory: rust-std/aarch64-linux-android
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-arm-linux-androideabi.tar.gz
-        sha256: 33cfd0ddfa31e7120295feb97e7d4a4475b7aea07a6c8b2a0f438194ef054a29
+        sha256: a840e8a4af14d22054f81902e65287607954626c93e46c733753b271b23fb618
         target_directory: rust-std/arm-linux-androideabi
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-armv7-linux-androideabi.tar.gz
-        sha256: 89868b69328fafc71dcc817b5a8e8465a00d1c2d55d894bbd3307d3450a8fad3
+        sha256: f4c2adaf84eb0a2b2bcd277b4b1d9a252307a751fc98d2aba5f899f25f958b50
         target_directory: rust-std/armv7-linux-androideabi
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-i686-linux-android.tar.gz
-        sha256: ae299b1ea5c5442f86f9743612eb2b6a8ad33cbe348d7b7245908fa12870d555
+        sha256: 2e769fd9309eb7aab842d87486837759ec96d3aa7a8bd99297aa8c85e32bba9a
         target_directory: rust-std/i686-linux-android
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-x86_64-linux-android.tar.gz
-        sha256: 17e206c014d2862f95ee7f0ac83bd52342efaa9839a6510865a6427cc0bf0cf9
+        sha256: 6b499a5415075f4227e0eeea23b5c2e5922053e32b334c62fa7dd8ed1d482964
         target_directory: rust-std/x86_64-linux-android
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-wasm32-unknown-unknown.tar.gz
-        sha256: 7ad3533e683e133a35c8aa422f1c9612bc3bf8abbca15be65996baf64a658859
+        sha256: ec0c56ce41ef11b15bb5a9325cfa3e7f9bb14b976e7f1c20523b7ab0e9a544f5
         target_directory: rust-std/wasm32-unknown-unknown
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-x86_64-pc-windows-msvc.tar.gz
-        sha256: fd1575641981c145b5387799aaee32e11dbe5efc56c154db2382b17bcd77b79e
+        sha256: cbfbd64e0deea89554407ba52deec5a3a5fa66e0019294a5e00d0c1620d9bc09
         target_directory: rust-std/x86_64-pc-windows-msvc
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-wasm32-unknown-emscripten.tar.gz
-        sha256: da32c2168dc0d8a10a5ff1450de10b308d702e7ae5f647da9532a474d7cff839
+        sha256: 72eb51c10a5501b1160e4a296e735373ec60a1eb863c9259c38c0d0dba38d06f
         target_directory: rust-std/wasm32-unknown-emscripten
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-thumbv7em-none-eabihf.tar.gz
-        sha256: de9edc59cbb286adec017fd861ed928e200c32083bf24f91ec0bfb3671d8046e
+        sha256: a9372ae1ff6856f3b8030153fa89393a6b55c0b11e25a7b00fa0c9e875749faa
         target_directory: rust-std/thumbv7em-none-eabihf
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-thumbv8m.main-none-eabihf.tar.gz
-        sha256: dc02a774f448507d663f6c2116f035de7d918c68c13b8d27d8384f2a7910c170
+        sha256: 86bb7a4a3ebff7d65696a090850f61e6e81117fdc961b6ce947c4b0847ae3a5c
         target_directory: rust-std/thumbv8m.main-none-eabihf
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-x86_64-pc-windows-gnu.tar.gz
-        sha256: 7bd1e06fbcc939f85325e20d59f6076812e31613ac78cbbdf2289848878784e7
+        sha256: e5ad936224dcab9701d802239826848c3cb9949c94b07191ecf0c13a48657ef4
         target_directory: rust-std/x86_64-pc-windows-gnu
       - url: https://static.rust-lang.org/dist/${{ year }}-${{ month }}-${{ day }}/rust-std-nightly-aarch64-pc-windows-msvc.tar.xz
-        sha256: 54e04793b65c75562af80822c4c77462547308e1c40f5e142c7fe0fa16edf19a
+        sha256: cc0eea42b0b57cc4bd36bf3ad8d957f0069ad18a8c6bde9ae5af800d75171981
         target_directory: rust-std/aarch64-pc-windows-msvc
 
 build:
@@ -350,9 +350,12 @@ outputs:
 about:
   homepage: https://www.rust-lang.org
   license: MIT
+  # Point at the recipe copies explicitly: the same files also exist in the
+  # extracted Rust sources, and rattler-build's overwrite path (remove-then-copy)
+  # fails on Windows with "Access is denied".
   license_file:
-    - LICENSE-APACHE
-    - LICENSE-MIT
+    - ${{ RECIPE_DIR }}/LICENSE-APACHE
+    - ${{ RECIPE_DIR }}/LICENSE-MIT
   summary: |
     Rust is a systems programming language that runs blazingly fast, prevents segfaults, and guarantees thread safety.
     This package provides the compiler (rustc) and the documentation utilities rustdoc.

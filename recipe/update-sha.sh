@@ -38,6 +38,7 @@ for arch in \
   aarch64-linux-android arm-linux-androideabi armv7-linux-androideabi \
   i686-linux-android x86_64-linux-android wasm32-unknown-unknown \
   x86_64-pc-windows-msvc wasm32-unknown-emscripten thumbv7em-none-eabihf \
+  thumbv8m.main-none-eabihf \
   x86_64-pc-windows-gnu aarch64-pc-windows-msvc; do
   extension=tar.gz
   if [[ "$arch" == aarch64-pc-windows-msvc ]]; then

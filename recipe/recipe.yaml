@@ -350,9 +350,12 @@ outputs:
 about:
   homepage: https://www.rust-lang.org
   license: MIT
+  # Point at the recipe copies explicitly: the same files also exist in the
+  # extracted Rust sources, and rattler-build's overwrite path (remove-then-copy)
+  # fails on Windows with "Access is denied".
   license_file:
-    - LICENSE-APACHE
-    - LICENSE-MIT
+    - ${{ RECIPE_DIR }}/LICENSE-APACHE
+    - ${{ RECIPE_DIR }}/LICENSE-MIT
   summary: |
     Rust is a systems programming language that runs blazingly fast, prevents segfaults, and guarantees thread safety.
     This package provides the compiler (rustc) and the documentation utilities rustdoc.

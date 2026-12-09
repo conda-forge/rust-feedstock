@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "1.100.1"
-  build_number: 0
+  build_number: 1
   toolchain_version: ${{ version }}
   toolchain_upper_bound: ${{ (version | split('.'))[0] }}.${{ (version | split('.'))[1] }}.${{ ((version | split('.'))[2] | int) + 1 }}.0a0
 
@@ -100,6 +100,9 @@ source:
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-wasm32-unknown-emscripten.tar.gz
         sha256: 97e899a1b20d1ace6fddc483e0cd53e2d823ef00554a8e2b2d1615cddbca3737
         target_directory: rust-std/wasm32-unknown-emscripten
+      - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-thumbv6m-none-eabi.tar.gz
+        sha256: d0f8b18812f4c82e8a5adf302772bbc051445445c16bc9d887518b56c914ec59
+        target_directory: rust-std/thumbv6m-none-eabi
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-thumbv7em-none-eabihf.tar.gz
         sha256: 76e0ae0c167253ba536d5a030b291cf8d80f79e8b63157278a3b0358d36262c1
         target_directory: rust-std/thumbv7em-none-eabihf

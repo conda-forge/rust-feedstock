@@ -21,6 +21,7 @@ rust_std_extra:
 - aarch64-apple-ios-sim
 - aarch64-linux-android
 - aarch64-pc-windows-msvc
+- aarch64-unknown-linux-musl
 - arm-linux-androideabi
 - armv7-linux-androideabi
 - i686-linux-android
@@ -35,6 +36,7 @@ rust_std_extra:
 - x86_64-linux-android
 - x86_64-pc-windows-gnu
 - x86_64-pc-windows-msvc
+- x86_64-unknown-linux-musl
 target_platform:
 - linux-64
 zlib:

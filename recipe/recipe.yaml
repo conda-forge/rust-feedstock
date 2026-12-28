@@ -1,8 +1,8 @@
 schema_version: 1
 
 context:
-  version: "1.100.1"
-  build_number: 1
+  version: "1.101.0"
+  build_number: 0
   toolchain_version: ${{ version }}
   toolchain_upper_bound: ${{ (version | split('.'))[0] }}.${{ (version | split('.'))[1] }}.${{ ((version | split('.'))[2] | int) + 1 }}.0a0
 
@@ -17,109 +17,109 @@ source:
   - if: rust_arch == "x86_64-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-x86_64-unknown-linux-gnu.tar.gz
-      sha256: 0b9af2dbe8d25733adcaac2da452fbe3e43cf4300255102d20d4d1c2e386935d
+      sha256: 1b475e3379079ae73240afe6dac0bef2c2319a8d999cd5a8f7eea708b59168fd
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "aarch64-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-aarch64-unknown-linux-gnu.tar.xz
-      sha256: 480fe52727ce7372f0b2597c24e462bb3f25d1dc534a05c3e003cf7254e69153
+      sha256: e220bb96590b2916669dc431dda267366907fdedfc5a9e6877cf47cb70e93d17
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "riscv64gc-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-riscv64gc-unknown-linux-gnu.tar.xz
-      sha256: ab968dbf14d353ae12646657ca480214c58f9cd6934f4668be5f5f7dae465291
+      sha256: 9a6bc3f70af56ee4b893cf57bab528cacb8060320f92d629415c02d780a514bb
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "powerpc64le-unknown-linux-gnu"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-powerpc64le-unknown-linux-gnu.tar.gz
-      sha256: 3622e07b266351bb7116146d5939473d2cddb04dbc25c25a63798cf841df9139
+      sha256: 2e3436acb6933d9c0118f4a481da21f5dc16d36c9f470e9ea589ee8497357247
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "x86_64-apple-darwin"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-x86_64-apple-darwin.tar.gz
-      sha256: ff43997697fd874b04bdf0fc07eeaeb849da8f311a09801a5e40a97080b1585b
+      sha256: 3da994617efc98c3c440257e1791ef0cce94c7eac314d5e6bdadcaa8baa1be49
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "aarch64-apple-darwin"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-aarch64-apple-darwin.tar.gz
-      sha256: 260b1c6e421cfb932227fad97cf3a0556c8ab85517aa1ac574e7489487c238f9
+      sha256: 14542a187258f8635fb61a0b37efed2df5b02026fe1fa09f35be7e2187c694b4
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "x86_64-pc-windows-msvc"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-x86_64-pc-windows-msvc.tar.gz
-      sha256: 2be1ade78ae86ea4903d6b1cc6171f093a62558092af2eff63391a15865e9928
+      sha256: 34132ee439c589b31bfd8e6b8c28e103d56ae40821655583f97dc8765914bb63
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - if: rust_arch == "aarch64-pc-windows-msvc"
     then:
       url: https://static.rust-lang.org/dist/rust-${{ version }}-aarch64-pc-windows-msvc.tar.gz
-      sha256: 3b08725e386dd0c62bf96292c9fe6c596a0d3deeee1f2b1674a32761e2fad6f8
+      sha256: 39cd770538d52a0b3ce886158e00c7ba7cf064fc5820de43e8fefff3f1772d64
       patches:
         - 0001-gh-106-install.sh-Perfomance-Use-more-shell-builtins.diff
   - url: https://static.rust-lang.org/dist/rust-src-${{ version }}.tar.gz
-    sha256: 6371047fbdd595fa0df700f45b829d2c26e69b35e8556f8fe43b0c5ac6656e92
+    sha256: c9a17b99241893b2a64df1964c3fff8b833a99365c535844237fccb98c118088
     target_directory: rust-src
   - if: rust_arch in ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
     then:
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-aarch64-apple-ios.tar.gz
-        sha256: 1e18becb4c869da30ddfcfa889c2fcce78bbc4e9e27a46082953df9df518361b
+        sha256: b38212ef11ef812effbce4ac7c9a93d41ecd1433974a7e89b2e099398ee893f2
         target_directory: rust-std/aarch64-apple-ios
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-x86_64-apple-ios.tar.gz
-        sha256: a5adafa6cd256ceab478754a14b935dc2fcb9de642cc656735cf392785bd432e
+        sha256: a9e998ce2d63193580ec8d9b2f6885545a3f8bfb004be5fbef15096d08eba647
         target_directory: rust-std/x86_64-apple-ios
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-x86_64-pc-windows-msvc.tar.gz
-        sha256: 9c84d2c6d08edc061bb86653995dc371d15a2a698b6f7c2b2f05f8e4bc591dbb
+        sha256: 97234df794d95805810132e678eedc5e4f27648ba0730f27a5da8c301171f2f0
         target_directory: rust-std/x86_64-pc-windows-msvc
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-aarch64-apple-ios-sim.tar.gz
-        sha256: c7f3f79325a2aabee53d810ec0fc1bb8b40e145dd53761708fd78dad1be7a3b1
+        sha256: 59e8aaea6d2325fe979a55f3980cc8b13a338712c38cb8f6d721a21bd526791a
         target_directory: rust-std/aarch64-apple-ios-sim
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-aarch64-linux-android.tar.gz
-        sha256: 15af0b8abb41fdf5cc2a8f6f89fb3360549d8ba67de65a1b696127f9747069ca
+        sha256: 7532a43e385a939e73ea9977a8c4c7f0dee832ad14d31765eb71850438bb8312
         target_directory: rust-std/aarch64-linux-android
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-arm-linux-androideabi.tar.gz
-        sha256: 7f5b1fef5a14c6b45effc2bf43163bd8f7b48625306392154cdb3191e0c5aa9f
+        sha256: a47405bfbb650ee0104d531c49c23c37b25f71210851d9616b330e337d8ee372
         target_directory: rust-std/arm-linux-androideabi
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-armv7-linux-androideabi.tar.gz
-        sha256: 01d903b682a78e9588430bedf8dbf18c4e5050483dc1f311c3e9b40582299ef8
+        sha256: 13eff7db82be7d0a4468c0f53601d813bd17c114033548b0b434077eb473af3a
         target_directory: rust-std/armv7-linux-androideabi
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-i686-linux-android.tar.gz
-        sha256: 02d56e32eee4dfe5fe2c9840ccb42c3f0be9c4312216a9a42d9f7d8262fc2b46
+        sha256: 2bd61008ef9715089935bc05a7dedd6cca6fbda4524f1fa61082c4949fd9af29
         target_directory: rust-std/i686-linux-android
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-x86_64-linux-android.tar.gz
-        sha256: 43f7af28b074aecbd51a43447defd28dc22848937eec22327400c8aeb27807f1
+        sha256: 31411162e5d54173c5e6f6790c05c7f9d25fd94c3192a888b891fe2f8b851a2b
         target_directory: rust-std/x86_64-linux-android
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-wasm32-unknown-unknown.tar.gz
-        sha256: d32ec64a90451a011a30f179c44b50e3e32b5e250ae847b1f84b4c6a5d3cd759
+        sha256: b9dbcfcb42c409a31812fc51221311ba14673e5704a980c9554eeddaab35b362
         target_directory: rust-std/wasm32-unknown-unknown
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-wasm32-unknown-emscripten.tar.gz
-        sha256: 97e899a1b20d1ace6fddc483e0cd53e2d823ef00554a8e2b2d1615cddbca3737
+        sha256: 92eede86ca5a1342ad0cfe34a7a04d76a8ff75621e39d07581cc7efc3c3ceccb
         target_directory: rust-std/wasm32-unknown-emscripten
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-thumbv6m-none-eabi.tar.gz
-        sha256: d0f8b18812f4c82e8a5adf302772bbc051445445c16bc9d887518b56c914ec59
+        sha256: 08e82272618587dd8e8aae70609de0d1b41ac74e4247b086afbdc676608a8861
         target_directory: rust-std/thumbv6m-none-eabi
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-thumbv7em-none-eabihf.tar.gz
-        sha256: 76e0ae0c167253ba536d5a030b291cf8d80f79e8b63157278a3b0358d36262c1
+        sha256: 88a1c154426e3295a74177faa599b92123f49adec6f1294e1b6f0e5d9faefb06
         target_directory: rust-std/thumbv7em-none-eabihf
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-thumbv8m.main-none-eabihf.tar.gz
-        sha256: b7a59d9cf1ee0bcd08f2bc43518ba42f639cf39354fe2da3bd71a6943085ecf1
+        sha256: 7d149b471b6580b892f9d31a232488a709bc942e33ceec50da1acddcad8f4b59
         target_directory: rust-std/thumbv8m.main-none-eabihf
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-x86_64-pc-windows-gnu.tar.gz
-        sha256: 49923c3f324b2aec63e5bfc0da27f7c8481b07ea08814eb06ace468e5ad55915
+        sha256: ad659fcd7efa25f0507ecc1c41333c515760a2231d4d81330dd682ecf3135e4e
         target_directory: rust-std/x86_64-pc-windows-gnu
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-wasm32-wasip1-threads.tar.gz
-        sha256: 1b26c71f3ecd44a13a85ea7a14df7bdabd8c0ba837834f40f1befa587dc138e9
+        sha256: 4ea3e0e22d8884bc4365254c9db562ae6e45c455eb1a1045ad893886d363207d
         target_directory: rust-std/wasm32-wasip1-threads
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-aarch64-pc-windows-msvc.tar.xz
-        sha256: 4990d34020bda10de25057b13af118df48139af599d10e62621e0b865af4793b
+        sha256: e775fd7d0900a0c5f9ac34914cc02bc984d195d764c09459b76c1b56fc84ba99
         target_directory: rust-std/aarch64-pc-windows-msvc
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-i686-pc-windows-msvc.tar.gz
-        sha256: b984a534ad9c52d46ddacfa28e50159af1e54b8badcebcc425bce085f81378a2
+        sha256: ca05f3cc54a8bccc8e585478b7792379580ffcfca2500815f9f0c4e8ce770ede
         target_directory: rust-std/i686-pc-windows-msvc
 
 build:

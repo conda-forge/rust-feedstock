@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "1.101.0"
-  build_number: 0
+  build_number: 1
   toolchain_version: ${{ version }}
   toolchain_upper_bound: ${{ (version | split('.'))[0] }}.${{ (version | split('.'))[1] }}.${{ ((version | split('.'))[2] | int) + 1 }}.0a0
 
@@ -82,6 +82,9 @@ source:
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-aarch64-linux-android.tar.gz
         sha256: 7532a43e385a939e73ea9977a8c4c7f0dee832ad14d31765eb71850438bb8312
         target_directory: rust-std/aarch64-linux-android
+      - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-aarch64-unknown-linux-musl.tar.gz
+        sha256: 20f31f7d2bdd80cb094d6c5ca81938f8f5ca09fd43d9f366d28f8bf82b8c5d67
+        target_directory: rust-std/aarch64-unknown-linux-musl
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-arm-linux-androideabi.tar.gz
         sha256: a47405bfbb650ee0104d531c49c23c37b25f71210851d9616b330e337d8ee372
         target_directory: rust-std/arm-linux-androideabi
@@ -94,6 +97,9 @@ source:
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-x86_64-linux-android.tar.gz
         sha256: 31411162e5d54173c5e6f6790c05c7f9d25fd94c3192a888b891fe2f8b851a2b
         target_directory: rust-std/x86_64-linux-android
+      - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-x86_64-unknown-linux-musl.tar.gz
+        sha256: c3918bc6e005bebcb6fb4b7ef8647306d00d4824c7b6452cd6324cee75352a4b
+        target_directory: rust-std/x86_64-unknown-linux-musl
       - url: https://static.rust-lang.org/dist/rust-std-${{ version }}-wasm32-unknown-unknown.tar.gz
         sha256: b9dbcfcb42c409a31812fc51221311ba14673e5704a980c9554eeddaab35b362
         target_directory: rust-std/wasm32-unknown-unknown
